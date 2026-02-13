@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>壁纸生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wallpaper-generator">
+    <div class="left-panel">
+      <div class="model-section">
+        <label>模型</label>
+        <select id="model-select">
+          <option value="gemini-2.5-flash-image-preview">gemini-2.5-flash-image-preview</option>
+        </select>
+      </div>
+      
+      <div class="prompt-section">
+        <label>提示</label>
+        <textarea id="prompt-input" placeholder="美丽的日落越过群山..."></textarea>
+      </div>
+      
+      <div class="reference-section">
+        <label>参考图片</label>
+        <div class="upload-area" id="upload-area">
+          <input type="file" id="image-upload" accept="image/*" style="display: none;">
+          <div class="upload-content">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'%3E%3C/path%3E%3Cpolyline points='7 10 12 15 17 10'%3E%3C/polyline%3E%3Cline x1='12' y1='15' x2='12' y2='3'%3E%3C/line%3E%3C/svg%3E" alt="上传图标">
+            <p>点击上传图片</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="count-section">
+        <label>图片数量</label>
+        <select id="count-select">
+          <option value="1">1张</option>
+          <option value="2">2张</option>
+          <option value="3">3张</option>
+          <option value="4">4张</option>
+        </select>
+      </div>
+      
+      <button id="generate-btn">跑</button>
+    </div>
+    
+    <div class="right-panel">
+      <div class="output-section">
+        <h3>输出</h3>
+        <div class="output-container" id="output-container">
+          <div class="no-image">还没生成图片</div>
+        </div>
+      </div>
+      
+      <div class="history-section">
+        <h3>历史生成</h3>
+        <div class="history-container" id="history-container">
+          <!-- 历史图片将在这里动态添加 -->
+        </div>
+      </div>
+    </div>
+    
+    <div class="top-right">
+      <div class="user-actions">
+        <button class="login-btn">登录</button>
+        <button class="vip-btn">充值</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
